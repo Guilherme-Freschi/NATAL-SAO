@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Natal, Kirito!</title>
+  <style>
+    /* Reset básico */
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; width:100%; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: url('https://i.imgur.com/yourBackgroundHere.jpg') center/cover no-repeat; /* substituir pela URL real da imagem de fundo */
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    h1 {
+      font-size: 4rem;
+      text-align: center;
+      animation: glow 3s infinite alternate;
+      color: black;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ffb; }
+      to   { text-shadow: 0 0 20px #fff, 0 0 40px #ffb; }
+    }
+    .images-wrapper {
+      position: absolute;
+      bottom: 20px;
+      width:100%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0.85;
+    }
+    .images-wrapper img {
+      height: 180px;
+      border: 4px solid #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      transition: transform 0.3s;
+    }
+    .images-wrapper img:hover {
+      transform: scale(1.1);
+    }
+    /* efeito de neve */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      font-size: 1.2rem;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎄 Feliz Natal, Kirito! 🎄</h1>
+
+  <div class="images-wrapper">
+    <img src="https://pm1.aminoapps.com/6674/9eb2b40bc5489d63f9bc3047f5c798e4a7d7827a_hq.jpg" alt="Kirito SAO">
+    <img src="https://preview.redd.it/merry-christmas-kirito-v0-y1l24ysrf78c1.png?auto=webp&s=1d52a1a2f2364b49e8a71e72dbe7d67166f2b2d8" alt="Kirito & Asuna SAO">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-bM8PGPE60vTOvjrsgQcwoaG_wRgCt6qBel6XVSOCaPYMEjnQFOZPap205M5iPsyF0LA&usqp=CAU" alt="SAO Christmas Scene">
+  </div>
+
+  <script>
+    // gerar flakes de neve
+    const numFlakes = 60;
+    const body = document.body;
+    for (let i = 0; i < numFlakes; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random()*0.8 + 0.8) + 'rem';
+      flake.style.animationDuration = (Math.random()*5 + 5) + 's';
+      flake.style.animationDelay = (Math.random()*-5) + 's';
+      flake.textContent = '❄';
+      body.appendChild(flake);
+    }
+  </script>
+
+</body>
+</html>
